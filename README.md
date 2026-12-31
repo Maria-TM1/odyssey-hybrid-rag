@@ -65,16 +65,21 @@ flowchart LR
 
 Proper names and places carry a strong lexical signal in this corpus, which is why lexical weight dominates and why selecting the canto first removes most errors.
 
-**Generation** — 108 stories (12 scenarios × 3 configurations × 3 seeds), scored with a homogeneous rubric (canon respect, character integration, temporal coherence, narrative quality):
+**Generation** — 108 stories (12 scenarios × 3 configurations × 3 seeds), scored using a common automated 1–5 rubric (canonical coherence, scenario compliance, narrative integration, temporal knowledge control and literary quality; higher is better):
 
 - Friedman test over 36 complete blocks: χ² = 8.07, **p = 0.018**, Kendall's W = 0.11
-- Wilcoxon with Holm correction: **RAG significantly outperforms the no-retrieval baseline (p = 0.027)**
+- Recorded mean scores: Base **4.6833**, RAG **4.5222**, RAG + revision **4.5944** (36 stories per configuration).
+- Wilcoxon with Holm correction: **Base scored higher than RAG** (adjusted p = 0.0267). Neither Base vs. RAG + revision (p = 0.0737) nor RAG vs. RAG + revision (p = 0.2702) reached the 0.05 threshold.
+
+The recorded generation results therefore do not support claiming that RAG improved overall narrative scores. The judge was automated and the effect size was small; this does not replace expert human evaluation. The original evaluation's recorded overall scores are retained, including two that differ from their component-score mean.
+
+**Complementary exploratory evaluation** — LudicMetrics, 12 stories: mean LPI 0.4374 and mean PCV 136.75; this separate metric sample does not establish a comparative benefit across configurations.
 
 **Honest limitation:** perfect retrieval on control queries does not mean full coverage in real multi-canto scenarios — mean recall of target cantos during generation was **0.679**. Retrieval improves contextual traceability; narrative fidelity still needs explicit constraints and separate evaluation.
 
 ## What's in this repository
 
-This is a **showcase** of the retrieval layer:
+This research showcase includes the retrieval, generation and evaluation code recovered from the original thesis experiment:
 
 ```
 src/
@@ -84,12 +89,30 @@ src/
   retriever.py              Flat hybrid retriever (dense + FTS5 + RRF)
   hierarchical_retriever.py Canto → passage hierarchical retriever
   benchmark_*.py            Hit@k / MRR evaluation
+  build_generation_prompts.py  Construct baseline, RAG and revision prompts
+  prepare_full_generation_108.py  Prepare the experimental matrix
+  generate_stories_groq_rate_safe.py  Generation with resumption and rate handling
+  *_ludicmetrics_*.py       Complementary evaluation workflow
+scripts/                    Index validation, rubric scoring and statistical analysis
+tests/                      Offline regression checks
 config/                     Retrieval configurations used in the experiments
-results/                    Retrieval metrics (ablation + final validation)
+results/                    Retrieval metrics + historical generation evaluation CSVs
 docker-compose.yml          Qdrant service
 ```
 
-The corpus, scenario sheets, prompts, evaluation rubric and generated stories are part of the thesis and are **not published**.
+The original corpus, scenario sheets, populated prompts, generated stories, evaluator comments, credentials and external LudicMetrics library are not distributed. Generic prompt-building and rubric logic are included in the recovered scripts. Complete end-to-end generation requires the original authorized inputs and API access; statistical reproduction and offline tests do not.
+
+## Reproduce the statistical analysis
+
+From the repository root:
+
+```bash
+python -m pip install -r requirements-analysis.txt
+python scripts/03_generar_estadisticas_y_tablas.py --input results/generation/evaluation_scores_108.csv --output-dir outputs/recomputed_stats
+python -m unittest discover -s tests -v
+```
+
+See [the evaluation data notes](results/generation/README.md) for provenance, limitations and the historical data exclusions. All four original statistical tables reproduced from the published score projection (SciPy 1.17.0); five offline tests passed. No external API or full generation run was performed for this recovery.
 
 ## Tech stack
 

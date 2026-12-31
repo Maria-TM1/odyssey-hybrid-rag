@@ -1,0 +1,10 @@
+family,config,n,mean,sd,median
+local,base,12,4.6,0.22563,4.6
+local,rag,12,4.55,0.27136,4.5
+local,rag_revision,12,4.533333,0.1557,4.5
+longitudinal,base,12,4.65,0.308957,4.6
+longitudinal,rag,12,4.433333,0.187487,4.4
+longitudinal,rag_revision,12,4.65,0.150756,4.6
+multicanto,base,12,4.8,0.255841,4.9
+multicanto,rag,12,4.583333,0.275791,4.4
+multicanto,rag_revision,12,4.6,0.190693,4.6

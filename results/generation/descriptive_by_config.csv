@@ -1,0 +1,4 @@
+config,config_label,n,mean,sd,median,q1,q3,min,max
+base,Base,36,4.683333,0.272029,4.7,4.4,5.0,4.2,5.0
+rag,RAG,36,4.522222,0.249698,4.4,4.4,4.65,4.0,5.0
+rag_revision,RAG + revisión,36,4.594444,0.168937,4.6,4.4,4.8,4.4,5.0

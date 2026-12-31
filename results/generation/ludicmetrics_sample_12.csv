@@ -1,0 +1,13 @@
+id,scenario_id,config,seed,LPI,RTN,MV,UCR,TH,PCV,PCV_tier,n_npcs,n_events,n_open_hooks,n_motivations,n_thematic_holes
+LOCAL_01__rag_revision__seed_42,LOCAL_01,rag_revision,42,0.37,0.4667,0.5,0.0,0.3333,205.0,campaign,4,3,1,2,1
+LOCAL_02__rag_revision__seed_42,LOCAL_02,rag_revision,42,0.4444,0.736,0.5,0.0,0.0,67.0,insufficient,5,1,1,2,0
+LOCAL_03__rag_revision__seed_42,LOCAL_03,rag_revision,42,0.4777,0.736,0.5,0.0,0.3333,154.0,campaign,4,2,1,2,1
+LOCAL_04__rag_revision__seed_42,LOCAL_04,rag_revision,42,0.3844,0.5027,0.5,0.0,0.3333,78.0,insufficient,2,1,1,2,1
+LONG_01__rag_revision__seed_42,LONG_01,rag_revision,42,0.4777,0.736,0.5,0.0,0.3333,203.0,campaign,6,3,1,2,1
+LONG_02__rag_revision__seed_42,LONG_02,rag_revision,42,0.5383,0.7,0.75,0.0,0.3333,204.0,campaign,6,3,2,3,1
+LONG_03__rag_revision__seed_42,LONG_03,rag_revision,42,0.4027,0.736,0.25,0.0,0.3333,227.0,campaign,5,3,1,1,1
+LONG_04__rag_revision__seed_42,LONG_04,rag_revision,42,0.4777,0.736,0.5,0.0,0.3333,224.0,campaign,4,3,1,2,1
+MULTI_01__rag_revision__seed_42,MULTI_01,rag_revision,42,0.4027,0.736,0.25,0.0,0.3333,67.0,insufficient,5,1,1,1,1
+MULTI_02__rag_revision__seed_42,MULTI_02,rag_revision,42,0.4777,0.736,0.5,0.0,0.3333,67.0,insufficient,3,1,1,2,1
+MULTI_03__rag_revision__seed_42,MULTI_03,rag_revision,42,0.3511,0.5027,0.5,0.0,0.0,67.0,insufficient,2,1,1,2,0
+MULTI_04__rag_revision__seed_42,MULTI_04,rag_revision,42,0.4444,0.736,0.5,0.0,0.0,78.0,insufficient,4,1,1,2,0
